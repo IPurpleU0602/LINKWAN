@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>リンクワン タイトル画面</title>
+  <link rel="stylesheet" href="Title_css.css">
+  <script>
+  (function(d) {
+    var config = {
+      kitId: 'fyo5hnq',
+      scriptTimeout: 3000,
+      async: true
+    },
+    h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+  })(document);
+</script>
+</head>
+<body>
+ <div class="wrapper">
+    <div class="container">
+      <img id="logo" src="images/logo_linkwan.svg" alt="リンクワン ロゴ">
+  <div id="tap-to-start" style="display:none;">タップではじめる</div>
+    </div>
+  </div>
+</body>
+  <script src="Title_java.js"></script>
+</html>
+// ロゴを下から中央へスライドインさせるアニメーション
+window.addEventListener('DOMContentLoaded', function() {
+  const logo = document.getElementById('logo');
+  const tapToStart = document.getElementById('tap-to-start');
+
+  // 初期位置を下に設定
+  logo.style.transform = 'translateY(80px)';
+  logo.style.opacity = '0';
+
+  setTimeout(function() {
+    // スライドイン
+    logo.style.transition = 'transform 0.8s cubic-bezier(0.4,0,0.2,1), opacity 0.8s';
+    logo.style.transform = 'translateY(0)';
+    logo.style.opacity = '1';
+  }, 100);
+
+  // 1秒後に「タップではじめる」表示
+  setTimeout(function() {
+    tapToStart.style.display = 'block';
+    tapToStart.style.opacity = '0';
+    tapToStart.style.transition = 'opacity 0.5s';
+    setTimeout(function() {
+      tapToStart.style.opacity = '1';
+    }, 10);
+  }, 1000);
+});
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  width: 100vw;
+  height: 100vh;
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "dnp-shuei-mgothic-std", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+}
+.wrapper {
+  width: 390px;
+  height: 844px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  box-shadow: 0 0 16px rgba(0,0,0,0.08); /* スマホ枠風の影（任意） */
+}
+.container {
+  width: 390px;
+  height: 844px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+#logo {
+  width: 260px;
+  height: auto;
+  display: block;
+  margin-bottom: 16px;
+}
+
+#tap-to-start {
+  font-size: 1.3rem;
+  color: #8d6e63;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 0;
+}
